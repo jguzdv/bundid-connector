@@ -1,6 +1,7 @@
 using ITfoxtec.Identity.Saml2;
 using ITfoxtec.Identity.Saml2.MvcCore.Configuration;
 using ITfoxtec.Identity.Saml2.Schemas.Metadata;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +20,12 @@ services.ConfigureOptions<IDPMetadataConfiguration>();
 services.AddSaml2(
     loginPath: "/saml2/login"
     );
+
+services.ConfigureAll<CookieAuthenticationOptions>((opt) =>
+{
+    opt.ExpireTimeSpan = TimeSpan.FromMinutes(1);
+    opt.SlidingExpiration = false;
+});
 
 services.AddHostedService<IDPMetadataLoader>();
 

@@ -28,9 +28,7 @@ services.AddTransient((sp) => TimeProvider.System);
 services.AddRazorPages()
     .AddViewLocalization();
 
-services.AddBundIdActiveDirectoryServices("ActiveDirectory");
-services.AddPropertyReader();
-services.AddClaimProvider();
+BundIdConfig.OrganizationDisplayName = builder.Configuration["SAML2:BundId:OrganizationDisplayName"] ?? "";
 
 services.Configure<RazorPagesOptions>(opt =>
 {
@@ -53,7 +51,6 @@ services.AddAuthentication(opt =>
         }
 
         opt.ExpireTimeSpan = TimeSpan.FromMinutes(15);
-        opt.EventsType = typeof(BundIDCookieAuthenticationEvents);
     })
     .AddSaml2(opt =>
     {
@@ -72,6 +69,7 @@ services.AddAuthentication(opt =>
 
         opt.SPOptions.ModulePath = "/saml2/bund-id/post";
         opt.SPOptions.AuthenticateRequestSigningBehavior = SigningBehavior.Always;
+        opt.SPOptions.TokenValidationParametersTemplate.SaveSigninToken = true;
 
         opt.SPOptions.Compatibility.UnpackEntitiesDescriptorInIdentityProviderMetadata = true;
         opt.SPOptions.Compatibility.IgnoreAuthenticationContextInResponse = true;

@@ -11,8 +11,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="ITfoxtec.Identity.Saml2.MvcCore" Version="4.22.3" />
-		<PackageReference Include="JGUZDV.ActiveDirectory" Version="1.5.0" />
+		<PackageReference Include="ITfoxtec.Identity.Saml2.MvcCore" Version="4.23.1" />
+		<PackageReference Include="JGUZDV.ActiveDirectory" Version="1.5.1" />
+		<PackageReference Include="Microsoft.Crypography.Bcl" Version="10.0.16" />
 
 		<PackageReference Include="JGUZDV.AspNetCore.Hosting" Version="1.10.2" />
 		<PackageReference Include="JGUZDV.Extensions.SAML2" Version="1.1.0" />
